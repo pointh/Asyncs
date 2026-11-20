@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="4IOBound/4IOBound.csproj" />
+  <Project Path="5CPUBound/5CPUBound.csproj" />
+  <Project Path="Anonymous/0PreReq.csproj" />
+  <Project Path="MoreThreads/2MoreThreads.csproj" />
+  <Project Path="Semaphores/3Semaphores.csproj" />
+  <Project Path="SingleThread/1SingleThread.csproj" />
+  <Project Path="ThreadCommunication/6ThreadCommunication.csproj" Id="8022a8df-05b3-40a7-8126-761ef00bc411" />
+</Solution>

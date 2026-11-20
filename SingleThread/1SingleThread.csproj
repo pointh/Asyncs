@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="4IOBound\**" />
+    <Compile Remove="5CPUBound\**" />
+    <Compile Remove="Anonymous\**" />
+    <Compile Remove="MoreThreads\**" />
+    <Compile Remove="Semaphores\**" />
+    <EmbeddedResource Remove="4IOBound\**" />
+    <EmbeddedResource Remove="5CPUBound\**" />
+    <EmbeddedResource Remove="Anonymous\**" />
+    <EmbeddedResource Remove="MoreThreads\**" />
+    <EmbeddedResource Remove="Semaphores\**" />
+    <None Remove="4IOBound\**" />
+    <None Remove="5CPUBound\**" />
+    <None Remove="Anonymous\**" />
+    <None Remove="MoreThreads\**" />
+    <None Remove="Semaphores\**" />
+  </ItemGroup>
+
+</Project>
