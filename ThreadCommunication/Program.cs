@@ -59,7 +59,7 @@ namespace ThreadCommunication
             }
         }
 
-
+        // PRODUCER-CONSUMER s použitím BlockingCollection s omezenou kapacitou. PRODUCER přidává položky do kolekce, zatímco CONSUMER je odebírá.
         static async Task IncrementCounterAsyncBlockingCollectionProducer()
         {
             producerRunning = true;
