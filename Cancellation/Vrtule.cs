@@ -23,7 +23,7 @@ namespace Vrtule
         // objekt Console otevřeme ostatním vláknům.
         private static readonly Lock lockObject = new();
 
-        public async static Task<int> MocPrace()
+        public async static Task<int> Countdown()
         {
             int i;
             for (i = 10; i > -1; i--)
@@ -60,7 +60,7 @@ namespace Vrtule
             // toto je interní metoda, platná pouze v rozsahu metody RunVrtule
             static async Task OverwriteVrtule(char c, int x, int y)
             {
-                await Task.Delay(Random.Shared.Next(0, 500));
+                await Task.Delay(Random.Shared.Next(0, 300));
 
                 lock (lockObject)
                 {
@@ -73,8 +73,8 @@ namespace Vrtule
             // Uvnitř této funkce máme nekonečný cyklus, který bude provádět animaci vrtule
             // dokud nedojde k přerušení pomocí CancellationToken ct
             // Metoda RunVrtule tedy poběží, dokud někdo nezavolá source.Cancel(),
-            // což se stane v metodě MocPrace, pokud uživatel stiskne nějakou klávesu
-            // nebo pokud cyklus v MocPrace doběhne do konce
+            // což se stane v metodě Countdown, pokud uživatel stiskne nějakou klávesu
+            // nebo pokud cyklus v Countdown doběhne do konce
             // V každé iteraci cyklu se zavolá interní asynchronní metoda OverwriteVrtule,
             // která na pozici (x, y) přepíše znak vrtule jedním ze čtyř znaků ('|', '/', '-', '\')
             // s náhodným zpožděním, aby animace vypadala přirozeně
@@ -83,8 +83,9 @@ namespace Vrtule
             {
                 // Pokud je na "semaforu" ct nastaveno "Končíme",
                 // ukonči provádění metody
-                if (ct.IsCancellationRequested)
-                    break;
+                if (ct.IsCancellationRequested) { 
+                    throw new OperationCanceledException(ct); // vyvolá výjimku, která se zachytí v Main a ukončí všechny úlohy
+                }
 
                 await OverwriteVrtule('|', x, y);
                 await OverwriteVrtule('/', x, y);
@@ -93,14 +94,17 @@ namespace Vrtule
             }
         }
 
+        // Main musíme deklarovat jako async, protože v ní voláme asynchronní metody
+        // a chceme, aby se program ukončil až po dokončení všech úloh
+        // Vrací celočíselnou hodnotu, která bude použita jako návratová hodnota programu.
         static async Task<int> Main()
         {
             Console.CursorVisible = false;
 
             // Jen u této metody nás zajímá výsledek, proto si nadefinujeme proměnnou
-            // Task<int>, kde <int> znamená, že po ukončení metody MocPrace v 
+            // Task<int>, kde <int> znamená, že po ukončení metody Countdown v 
             // asynchronním režimu můžeme pracovat s celočíselnou navrácenou hodnotou
-            var taskMocPrace = MocPrace();
+            var taskCountdown = Countdown();
 
             // Vytvoř pole vrtulí na obrazovce
             // Vytvoříme si seznam úloh (tasků), které budeme chtít spustit
@@ -118,23 +122,21 @@ namespace Vrtule
             try
             {
                 // Počkáme si na dokončení všech úloh ve vláknech
-                // Při násilném přerušení můžeme ukončit všechny rozjeté úlohy tím,
-                // že do WailAll předáme i CancellationToken
-                // Pokud k přerušení dojde, systém vyvolá výjimku OperationCancelledException,
-                // v opačném případě program zajde přirozenou cestou a systém ukončí všechny úlohy na threadpoolu
-                Task.WaitAll(taskList.ToArray(), ct);
+                // Pokud dojde k přerušení, vyvolá se výjimka OperationCanceledException
+                // v metodě RunVrtule, která se zachytí v catch bloku a my si vyžádáme návratovou hodnotu z taskCountdown
+                await Task.WhenAll(taskList.ToArray());
             }
             catch (OperationCanceledException)
             {
-                int returnValue = await taskMocPrace; // počkáme si na dokončení metody MocPrace, aby se nám vrátila návratová hodnota
+                int returnValue = await taskCountdown; // počkáme si na dokončení metody Countdown, aby se nám vrátila návratová hodnota
                 lock (lockObject)
                 {
                     Console.SetCursorPosition(0, 20);
                     Console.WriteLine($"Operace přerušena na hodnotě {returnValue}");
 
-                    // Jenom u tasku taskMocPrace nás zajímá návratová hodnota,
-                    // taskMocPrace.Result nám ji vrátí. Je to int, protože
-                    // task jsme deklarovali jako Task<int> taskMocPrace
+                    // Jenom u tasku taskCountdown nás zajímá návratová hodnota,
+                    // taskCountdown.Result nám ji vrátí. Je to int, protože
+                    // task jsme deklarovali jako Task<int> taskCountdown 
                     return returnValue;
                 }
             }
