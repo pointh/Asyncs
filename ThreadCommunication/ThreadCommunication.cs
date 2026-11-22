@@ -2,7 +2,7 @@
 
 namespace ThreadCommunication
 {
-    internal class Program
+    internal class ThreadCommunication
     {
         // Mutex je použitelný i pro synchronizaci mezi procesy,
         // ale v tomto případě je použit pouze pro synchronizaci mezi vlákny v rámci jednoho procesu.

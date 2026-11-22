@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Threading;
 
 namespace Asyncs;
-class Program
+class IOBound
 {
     private static readonly HttpClient s_httpClient = new();
 

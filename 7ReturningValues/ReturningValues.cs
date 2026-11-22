@@ -3,18 +3,18 @@ using System.Runtime.InteropServices;
 
 namespace _7ReturningValues
 {
-    internal class Program
+    internal class ReturningValues
     {
         static async Task<int> CalculateSumAsync(int a, int b)
         {
-            await Task.Delay(1000); // Simulate some asynchronous work
+            await Task.Delay(1000); // Simulace nějaké asynchronní práce
             Console.WriteLine($"Součet {a} a {b} na vlákně {Thread.CurrentThread.ManagedThreadId}");
             return a + b;
         }
 
         static async Task<int> CalculateProductAsync(int a, int b)
         {
-            await Task.Delay(2000); // Simulate some asynchronous work
+            await Task.Delay(2000); // Simulace nějaké asynchronní práce
             Console.WriteLine($"Součin {a} a {b} na vlákně {Thread.CurrentThread.ManagedThreadId}");
             return a * b;
         }
@@ -30,7 +30,7 @@ namespace _7ReturningValues
             // Stejně tak nemůžeme určit, zda se použijí různá jádra CPU, protože to závisí na plánovači vláken a jeho rozhodnutí,
             // které vlákno bude spuštěno na kterém jádru.
             // Ani Parallel.ForEach nebo jiné paralelní konstrukce nezaručují, že se úkoly spustí na různých vláknech nebo jádrech CPU.
-            // Z hlediska bezpečnosti a efektivity autoři systému jak celku preferují,
+            // Z hlediska bezpečnosti a efektivity autoři systému jako celku preferují,
             // aby se úkoly spouštěly na thread poolu, který spravuje vlákna a jejich plánování.
             Task<int> sumTask = Task.Run(() => CalculateSumAsync(5, 10));
             Task<int> productTask = Task.Run(() => CalculateProductAsync(5, 10));
