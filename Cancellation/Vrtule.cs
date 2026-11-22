@@ -82,7 +82,7 @@ namespace Vrtule
             while (true)
             {
                 // Pokud je na "semaforu" ct nastaveno "Končíme",
-                // ukonči provádění metody
+                // ukonči provádění metody a vyvolej výjimku OperationCanceledException
                 if (ct.IsCancellationRequested) { 
                     throw new OperationCanceledException(ct); // vyvolá výjimku, která se zachytí v Main a ukončí všechny úlohy
                 }
