@@ -10,10 +10,6 @@ namespace ThreadCommunication
         static decimal counter = 0;
         static readonly object counterLock = new();
 
-        // Omez kolekci na maximálně 5 položek, aby se zabránilo nekontrolovanému růstu paměti.
-        static BlockingCollection<int> blockingCollection = new BlockingCollection<int>(5);
-        static bool producerRunning = true;
-
         static async Task IncrementCounterAsyncLock()
         {
             for (int i = 0; i < 100; i++)
@@ -59,6 +55,14 @@ namespace ThreadCommunication
             }
         }
 
+        // BlockingCollection je kolekce, která je bezpečná pro více vláken a poskytuje vestavěnou podporu pro synchronizaci mezi producenty a konzumenty.
+        // V tomto případě je použita k implementaci PRODUCER-CONSUMER vzoru, kde PRODUCER přidává položky do kolekce a CONSUMER je odebírá.
+        // BlockingCollection je vhodná pro scénáře, kde je potřeba synchronizovat přístup k datům mezi více vlákny,
+        // aniž by bylo nutné implementovat vlastní synchronizační mechanismy.
+
+        // Omez kolekci na maximálně 5 položek, aby se zabránilo nekontrolovanému růstu paměti.
+        static BlockingCollection<int> blockingCollection = new BlockingCollection<int>(5);
+        static bool producerRunning = true;
         // PRODUCER-CONSUMER s použitím BlockingCollection s omezenou kapacitou. PRODUCER přidává položky do kolekce, zatímco CONSUMER je odebírá.
         static async Task IncrementCounterAsyncBlockingCollectionProducer()
         {

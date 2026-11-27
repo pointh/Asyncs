@@ -2,6 +2,8 @@
   <Project Path="4IOBound/4IOBound.csproj" />
   <Project Path="5CPUBound/5CPUBound.csproj" />
   <Project Path="7ReturningValues/7ReturningValues.csproj" Id="35700a55-b291-474d-99d9-d97b3ea66efe" />
+  <Project Path="9InterProcessMutex/9InterProcessMutex.csproj" Id="8769a8b0-9c7b-4f5f-97a8-89abfaf04d0f" />
+  <Project Path="AInterProcessPipe/AInterProcessPipe.csproj" Id="6ba7dd38-25c1-4431-b732-cb7d755581a8" />
   <Project Path="Anonymous/0PreReq.csproj" />
   <Project Path="Cancellation/8Cancellation.csproj" />
   <Project Path="MoreThreads/2MoreThreads.csproj" />
