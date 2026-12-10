@@ -27,6 +27,14 @@ class IOBound
         Console.OutputEncoding = System.Text.Encoding.UTF8; // chci vidět i 'č' a 'ě' správně
         Stopwatch sw = new Stopwatch();
         sw.Start();
+        foreach (var path in urlss)
+        {
+            DownloadData(path);
+        }
+        sw.Stop();
+        Console.WriteLine($"Všechny úlohy SYNCHRONNĚ dokončeny za {sw.ElapsedMilliseconds} ms.\n");
+
+        sw.Restart();
         List<Task> tasks = new();
         foreach (var path in urlss)
         {
@@ -37,13 +45,6 @@ class IOBound
         sw.Stop();
         Console.WriteLine($"Všechny úlohy ASYNCHRONNĚ dokončeny za {sw.ElapsedMilliseconds} ms.\n");
 
-        sw.Restart();
-        foreach (var path in urlss)
-        {
-            DownloadData(path);
-        }
-        sw.Stop();
-        Console.WriteLine($"Všechny úlohy SYNCHRONNĚ dokončeny za {sw.ElapsedMilliseconds} ms.\n");
     }
 
     private static void DownloadData(string url)
