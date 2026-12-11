@@ -52,13 +52,13 @@ class IOBound
         // Synchronously download the data from the web service.
         var stringData = s_httpClient.GetStringAsync(url).Result;
         int titleIndex = stringData.IndexOf("<title>");
-        Console.WriteLine(stringData.Substring(titleIndex, 40));
+        Console.WriteLine(stringData.Substring(titleIndex, 60));
     }
     private static async Task DownloadDataAsync(string url)
     {
         // Asynchronously download the data from the web service.
         var stringData = await s_httpClient.GetStringAsync(url);
         int titleIndex = stringData.IndexOf("<title>");
-        Console.WriteLine(stringData.Substring(titleIndex, 40));
+        Console.WriteLine(stringData.Substring(titleIndex, 60));
     }
 }
