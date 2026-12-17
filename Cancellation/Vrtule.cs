@@ -28,7 +28,7 @@ namespace Vrtule
             int i;
             for (i = 10; i > -1; i--)
             {
-                await Task.Delay(500); // Jen aby to déle trvalo, simuluje zátěž
+                await Task.Delay(1000); // Jen aby to déle trvalo, simuluje zátěž
 
                 // Zablokování Console pro aktuální vlákno,
                 // ostatní vlákna musejí čekat na dokončení bloku uvnitř lock(lockObject){...}
@@ -61,6 +61,8 @@ namespace Vrtule
             static async Task OverwriteVrtule(char c, int x, int y)
             {
                 await Task.Delay(Random.Shared.Next(0, 300));
+                Debug.WriteLine($"Thread Id {Thread.CurrentThread.ManagedThreadId} : processor unit {Thread.GetCurrentProcessorId()}");
+                //c = Thread.GetCurrentProcessorId().ToString()[0];
 
                 lock (lockObject)
                 {
@@ -69,6 +71,7 @@ namespace Vrtule
                     Console.Write(c);
                 }
             }
+
 
             // Uvnitř této funkce máme nekonečný cyklus, který bude provádět animaci vrtule
             // dokud nedojde k přerušení pomocí CancellationToken ct
@@ -124,7 +127,7 @@ namespace Vrtule
                 // Počkáme si na dokončení všech úloh ve vláknech
                 // Pokud dojde k přerušení, vyvolá se výjimka OperationCanceledException
                 // v metodě RunVrtule, která se zachytí v catch bloku a my si vyžádáme návratovou hodnotu z taskCountdown
-                await Task.WhenAll(taskList.ToArray());
+                await Task.WhenAll(taskList);
             }
             catch (OperationCanceledException)
             {
